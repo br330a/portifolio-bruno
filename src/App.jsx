@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import BriefingWizard from './components/BriefingWizard'
-import { ProfessionalHero, SelectedProjects, CareerSection, ProfileLinks } from './components/ProfessionalPortfolio'
-import { profile } from './data/portfolio'
+import { HomePage, ProjectsPage, ProjectPage, AboutPage, SocialLinks } from './components/ProfessionalPortfolio'
+import { resolvePage, navigation } from './data/routes.js'
 
 // Altere somente este número caso use outro WhatsApp no futuro.
 const WHATSAPP_NUMBER = '5511995038969'
@@ -76,12 +76,6 @@ const services = [
     ideal: 'Para negócios com um site desatualizado ou difícil de usar.',
     includes: ['Análise da estrutura', 'Revisão visual', 'Melhoria da experiência mobile'],
   },
-]
-
-const differentials = [
-  { number: '01', symbol: '↗', title: 'Direto com quem desenvolve', description: 'Sem intermediários: conversamos sobre o que faz sentido e você acompanha as decisões.' },
-  { number: '02', symbol: '▣', title: 'Pensado para cada tela', description: 'A experiência é planejada para funcionar bem no celular e também no computador.' },
-  { number: '03', symbol: '✳', title: 'Personalidade sem excessos', description: 'Design feito para valorizar a marca, com navegação clara e recursos que têm propósito.' },
 ]
 
 const steps = [
@@ -330,59 +324,8 @@ function ProjectPreviewDialog({ project, device, onDeviceChange, onClose }) {
   )
 }
 
-function AboutVisual() {
-  function handlePointerMove(event) {
-    // Sem movimentos em telas de toque ou quando a pessoa prefere menos animação.
-    if (
-      event.pointerType !== 'mouse' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    ) return
-
-    const element = event.currentTarget
-    const { left, top, width, height } = element.getBoundingClientRect()
-    const x = Math.max(0, Math.min(1, (event.clientX - left) / width))
-    const y = Math.max(0, Math.min(1, (event.clientY - top) / height))
-
-    element.style.setProperty('--spot-x', `${(x * 100).toFixed(1)}%`)
-    element.style.setProperty('--spot-y', `${(y * 100).toFixed(1)}%`)
-    element.style.setProperty('--tilt-x', `${((0.5 - y) * 5).toFixed(2)}deg`)
-    element.style.setProperty('--tilt-y', `${((x - 0.5) * 5).toFixed(2)}deg`)
-  }
-
-  function handlePointerLeave(event) {
-    const element = event.currentTarget
-    element.style.setProperty('--tilt-x', '0deg')
-    element.style.setProperty('--tilt-y', '0deg')
-    element.style.setProperty('--spot-x', '50%')
-    element.style.setProperty('--spot-y', '50%')
-  }
-
-  return (
-    <div
-      className="about-visual"
-      data-reveal
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-    >
-      <div className="about-portrait-wrap">
-        <div className="about-portrait-ring" aria-hidden="true" />
-        <img
-          className="about-portrait"
-          src="/about/bruno-profile.jpg"
-          alt="Retrato de Bruno Minitti"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <span className="about-visual-caption">
-        BOAS IDEIAS MERECEM BOAS EXPERIÊNCIAS.
-      </span>
-    </div>
-  )
-}
-
 function App() {
+  const page = resolvePage(window.location.pathname)
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem('bm-theme') === 'dark' ? 'dark' : 'light'
@@ -391,7 +334,6 @@ function App() {
     }
   })
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [activeProject, setActiveProject] = useState(null)
   const [previewDevice, setPreviewDevice] = useState('desktop')
   const closePreview = useCallback(() => setActiveProject(null), [])
@@ -408,27 +350,6 @@ function App() {
       // O site continua funcional se o navegador bloquear armazenamento.
     }
   }, [theme])
-
-  useEffect(() => {
-    let frame = 0
-    const updateProgress = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(() => {
-        const available = document.documentElement.scrollHeight - window.innerHeight
-        setScrollProgress(available > 0 ? Math.min(100, (window.scrollY / available) * 100) : 0)
-        frame = 0
-      })
-    }
-
-    updateProgress()
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    window.addEventListener('resize', updateProgress)
-    return () => {
-      window.removeEventListener('scroll', updateProgress)
-      window.removeEventListener('resize', updateProgress)
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -456,30 +377,30 @@ function App() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [])
 
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    if (!hash) return
+    const frame = window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView())
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
       <a className="skip-link" href="#inicio">Ir para o conteúdo</a>
-      <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress / 100})` }} aria-hidden="true" />
 
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#inicio" onClick={closeMenu} aria-label="Bruno Minitti, voltar ao início">Bruno Minitti<span>.</span></a>
+          <a className="brand" href="/" aria-label="Bruno Minitti, início">Bruno<span>.</span></a>
           <nav id="main-navigation" className={`header-nav ${menuOpen ? 'header-nav-open' : ''}`} aria-label="Navegação principal">
-            <a href="#projetos" onClick={closeMenu}>Projetos</a>
-            <a href="#carreira" onClick={closeMenu}>Carreira</a>
-            <a href="#servicos" onClick={closeMenu}>Serviços</a>
-            <a href="#demonstracoes" onClick={closeMenu}>Demonstrações</a>
-            <a href="#sobre" onClick={closeMenu}>Sobre</a>
-            <a href="#orcamento" onClick={closeMenu} className="mobile-contact-link">Pedir orçamento ↗</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="mobile-contact-link">Falar no WhatsApp ↗</a>
+            {navigation.map(item => <a key={item.path} href={item.path} aria-current={(page.id === item.id || (page.id === 'project' && item.id === 'projects')) ? 'page' : undefined} onClick={closeMenu}>{item.label}</a>)}
           </nav>
           <div className="header-actions">
+            <SocialLinks />
             <button type="button" className="theme-toggle" onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')} aria-label={theme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'} aria-pressed={theme === 'dark'} title={theme === 'light' ? 'Tema escuro' : 'Tema claro'}>
               <ThemeIcon theme={theme} />
             </button>
-            <a className="header-cta" href="#orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a>
             <button type="button" className={`menu-toggle ${menuOpen ? 'menu-toggle-open' : ''}`} onClick={() => setMenuOpen((current) => !current)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>
               <span /><span />
             </button>
@@ -487,49 +408,17 @@ function App() {
         </div>
       </header>
 
-      <main id="inicio" tabIndex={-1}>
-        <section className="hero-section">
-          <div className="container hero-grid">
-            <div className="hero-content" data-reveal>
-              <div className="eyebrow hero-eyebrow"><span className="status-dot" /> ENGENHARIA DE SOFTWARE · FIAP · JUNDIAÍ, SP</div>
-              <h1>Engenharia de Software, <em>na prática.</em></h1>
-              <p className="hero-description">Sou Bruno Minitti, estudante de Engenharia de Software na FIAP e desenvolvedor web independente. Trabalho com projetos, requisitos, testes e experiência do usuário, do planejamento à publicação.</p>
-              <div className="hero-buttons">
-                <a className="button button-primary" href="#projetos">Conhecer meus projetos <span aria-hidden="true">↗</span></a>
-                <a className="button button-outline" href="#orcamento">Preciso de um site <span aria-hidden="true">↗</span></a>
-              </div>
-              <div className="hero-caption"><span className="caption-line" /> ABERTO A ESTÁGIOS · DESENVOLVIMENTO WEB INDEPENDENTE</div>
-            </div>
-
-            <ProfessionalHero />
-          </div>
-          <div className="container hero-bottom"><span>DESENVOLVIMENTO · QUALIDADE · EXPERIÊNCIA DO USUÁRIO</span><a href="#projetos">DESLIZE PARA EXPLORAR ↓</a></div>
-        </section>
-
-        <SelectedProjects />
-        <CareerSection />
-
-        <section className="section differences-section" id="diferenciais">
-          <div className="container">
-            <div className="section-header" data-reveal>
-              <div><p className="eyebrow">03 / MEU JEITO DE TRABALHAR</p><h2>Um bom site precisa <em>fazer sentido.</em></h2></div>
-              <p>Mais do que uma página bonita, uma experiência que represente bem seu negócio e ajude o visitante a encontrar o que procura.</p>
-            </div>
-            <div className="differences-grid">
-              {differentials.map((item) => (
-                <article className="difference-card" key={item.number} data-reveal>
-                  <div className="difference-card-head"><span>{item.number} / DIFERENCIAL</span><span className="difference-symbol" aria-hidden="true">{item.symbol}</span></div>
-                  <h3>{item.title}</h3><p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
+      <main id="inicio" tabIndex={-1} className={`page-main page-${page.id}`}>
+        {page.id === 'home' && <HomePage />}
+        {page.id === 'projects' && <ProjectsPage />}
+        {page.id === 'project' && <ProjectPage project={page.project} />}
+        {page.id === 'about' && <AboutPage />}
+        {page.id === 'not-found' && <section className="container page-intro"><h1>Página não encontrada.</h1><p>Explore os projetos ou volte ao início.</p><a className="button button-primary" href="/">Voltar ao início</a></section>}
+        {page.id === 'services' && <>
         <section className="section services-section" id="servicos">
           <div className="container">
             <div className="section-header" data-reveal>
-              <div><p className="eyebrow">04 / COMO POSSO AJUDAR</p><h2>Uma solução para <em>cada necessidade.</em></h2></div>
+              <div><p className="eyebrow">SERVIÇOS</p><h1>Uma solução para <em>cada negócio.</em></h1></div>
               <p>Começamos pelo problema que seu negócio precisa resolver, não por uma lista de recursos desnecessários.</p>
             </div>
             <div className="services-grid">
@@ -543,17 +432,14 @@ function App() {
                 <a className="service-link" href="#orcamento">Conversar sobre este serviço <span aria-hidden="true">↗</span></a>
               </article>)}
             </div>
-            <div className="delivery-note" data-reveal>
-              <div><span className="delivery-note-kicker">DO PLANEJAMENTO À PUBLICAÇÃO</span><h3>Um projeto bem definido. Sem surpresas no escopo.</h3><p>Responsividade, estrutura de conteúdo e publicação entram na conversa desde o início. Domínio, hospedagem, integrações, manutenção e revisões são alinhados na proposta conforme o projeto.</p></div>
-              <a href="#orcamento">Me conte sua ideia <span aria-hidden="true">↗</span></a>
-            </div>
+
           </div>
         </section>
 
         <section className="section projects-section" id="demonstracoes">
           <div className="container">
             <div className="section-header" data-reveal>
-              <div><p className="eyebrow">05 / DEMONSTRAÇÕES COMERCIAIS</p><h2>Ideias para <em>o seu negócio.</em></h2></div>
+              <div><p className="eyebrow">DEMONSTRAÇÕES COMERCIAIS</p><h2>Ideias para <em>o seu negócio.</em></h2></div>
               <p>Explore três conceitos funcionais de sites comerciais, com prévias interativas em desktop e celular.</p>
             </div>
             <div className="projects-stack">{projects.map((project) => <ProjectCard key={project.id} project={project} onPreview={openPreview} />)}</div>
@@ -566,7 +452,7 @@ function App() {
         <section className="section process-section" id="processo">
           <div className="container">
             <div className="section-header" data-reveal>
-              <div><p className="eyebrow">07 / DO PRIMEIRO CONTATO À ENTREGA</p><h2>Sem complicar <em>o processo.</em></h2></div>
+              <div><p className="eyebrow">DO PRIMEIRO CONTATO À ENTREGA</p><h2>Sem complicar <em>o processo.</em></h2></div>
               <p>Você sabe o que está sendo desenvolvido, o que foi combinado e como vamos chegar à publicação.</p>
             </div>
             <div className="process-grid">{steps.map(([number, title, description]) => <div className="process-step" key={number} data-reveal><span>{number}</span><h3>{title}</h3><p>{description}</p></div>)}</div>
@@ -576,21 +462,14 @@ function App() {
 
         <section className="section faq-section" id="duvidas">
           <div className="container faq-grid">
-            <div className="faq-intro" data-reveal><p className="eyebrow">08 / DÚVIDAS FREQUENTES</p><h2>Antes de começar, <em>vale saber.</em></h2><p>Respostas diretas para quem está pensando em investir no próprio site.</p><a href="#orcamento" className="inline-link">Ainda tem dúvidas? Vamos conversar <span aria-hidden="true">↗</span></a></div>
+            <div className="faq-intro" data-reveal><p className="eyebrow">DÚVIDAS FREQUENTES</p><h2>Antes de começar, <em>vale saber.</em></h2><p>Respostas diretas para quem está pensando em investir no próprio site.</p><a href="#orcamento" className="inline-link">Ainda tem dúvidas? Vamos conversar <span aria-hidden="true">↗</span></a></div>
             <div className="faq-items" data-reveal>
               {faq.map((item) => <details className="faq-item" key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
             </div>
           </div>
         </section>
 
-        <section className="section about-section" id="sobre">
-          <div className="container about-grid">
-            <AboutVisual />
-            <div className="about-copy" data-reveal><p className="eyebrow">09 / QUEM FAZ</p><h2>Prazer, <em>sou Bruno.</em></h2><p>Sou estudante de Engenharia de Software na FIAP e desenvolvedor web independente de Jundiaí, São Paulo. Minha trajetória em tecnologia começou em 2019 na robótica competitiva.</p><p>Gosto de entender problemas, definir requisitos e testar soluções. Valorizo uma interface clara, código compreensível e a qualidade da entrega.</p><p>Hoje busco minha primeira oportunidade de estágio em tecnologia e continuo desenvolvendo projetos independentes.</p><ProfileLinks /></div>
-          </div>
-        </section>
-
-        <section className="contact-section" id="contato"><div className="container contact-inner" data-reveal><div className="contact-orb" aria-hidden="true" /><p className="eyebrow">10 / SEU PRÓXIMO PROJETO</p><h2>Tem uma ideia? <em>Vamos dar forma a ela.</em></h2><p>Quer criar um site ou melhorar sua presença digital? Conte um pouco sobre o seu negócio e vamos encontrar uma solução adequada.</p><div className="contact-actions"><a className="contact-whatsapp" href="#orcamento"><span>Começar meu projeto</span><span aria-hidden="true">↗</span></a><a className="contact-direct" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Prefiro falar direto no WhatsApp ↗</a></div></div></section>
+        </>}
       </main>
 
       <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Conversar com Bruno pelo WhatsApp" title="Conversar pelo WhatsApp">
@@ -607,7 +486,12 @@ function App() {
         />
       )}
 
-      <footer className="site-footer"><div className="container footer-inner"><a className="brand" href="#inicio">Bruno Minitti<span>.</span></a><span>Engenharia de Software · Jundiaí, SP</span><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio" className="back-to-top">Voltar ao topo ↑</a><span>© {new Date().getFullYear()}</span></div></footer>
+      <footer className="site-footer">
+        <div className="container compact-footer">
+          <div className="footer-top"><a className="brand" href="/">Bruno<span>.</span></a><SocialLinks /></div>
+          <div className="footer-bottom"><span>© {new Date().getFullYear()} Bruno Minitti</span><a href="#inicio" className="back-to-top">Voltar ao topo ↑</a></div>
+        </div>
+      </footer>
     </>
   )
 }

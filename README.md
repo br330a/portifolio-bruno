@@ -1,19 +1,23 @@
 # Portfólio — Bruno Minitti
 
-Portfólio profissional e comercial de Bruno Minitti, estudante de Engenharia de Software na FIAP e desenvolvedor web independente. A página reúne projetos reais, acadêmicos e pessoais, trajetória na robótica, competências e currículo, além dos serviços comerciais e das demonstrações **FORMA.**, **BRASA.** e **MIMO.**.
+Portfólio profissional e comercial de Bruno Minitti, estudante de Engenharia de Software na FIAP e desenvolvedor web independente. O site possui páginas independentes para a apresentação, projetos, trajetória profissional e serviços comerciais, incluindo as demonstrações **FORMA.**, **BRASA.** e **MIMO.**.
 
 **Acesse:** https://portifolio-bruno.brunogoncalvesminitti.workers.dev/
 
 ## Apresentação profissional
 
 - Projetos selecionados: Advanced Studio Pilates, Amparo, Minitti CRM, StudyLens, ISITE Finanças e RITMO.
-- Seção de carreira com formação, mentoria, robótica, competências e contatos.
+- Home (`/`): apresentação curta, três projetos selecionados e contato.
+- Projetos (`/projetos/`): filtros e páginas individuais em `/projetos/<id>/`.
+- Sobre (`/sobre/`): trajetória, competências e currículo.
+- Serviços (`/servicos/`): serviços, demonstrações, orçamento, processo e FAQ.
+- Navegação persistente com e-mail, GitHub e LinkedIn em todas as páginas; tema claro/escuro.
 - Currículo PDF em `public/curriculo/bruno-minitti.pdf`; substitua quando houver nova versão aprovada. O arquivo é público e contém contato profissional. O cabeçalho `X-Robots-Tag: noindex` solicita que buscadores não indexem o PDF, mas não impede acesso.
-- O Minitti CRM permanece privado; não publique credenciais, dados comerciais ou capturas com informações reais.
+- O Minitti CRM permanece privado; a captura pública é recortada e tem os dados operacionais mascarados de forma irreversível. Não publique credenciais nem dados comerciais. As demais capas de projetos profissionais são ilustrações tipográficas, não capturas da interface.
 - `src/data/portfolio.js` centraliza os dados dos projetos selecionados, competências e links profissionais.
 - `src/components/ProfessionalPortfolio.jsx` e seu CSS organizam a nova apresentação.
 - O briefing, FAQ, serviços, prévias e WhatsApp permanecem disponíveis para potenciais clientes.
-- SEO: título, descrição, imagem social, canonical e sitemap alinhados à URL de produção; conteúdo básico acessível sem JavaScript.
+- SEO: HTML de entrada, título, descrição e canonical por rota; imagem social compartilhada, sitemap de todas as páginas públicas e conteúdo básico sem JavaScript. `scripts/build-seo.mjs` gera os diretórios estáticos e a página 404; `wrangler.jsonc` define o tratamento de URLs e erros. Links antigos por âncora continuam encaminhando para as páginas correspondentes.
 
 ## Evolução comercial — etapa 05
 
@@ -56,7 +60,9 @@ npm run preview
 
 ## Conteúdo e arquivos
 
-- `src/App.jsx`: seções, serviços, projetos demonstrativos e destino do WhatsApp
+- `src/App.jsx`: navegação compartilhada, serviços, projetos demonstrativos e destino do WhatsApp
+- `src/data/routes.js`: catálogo de rotas utilizado pela aplicação e pelo build
+- `src/components/ProfessionalPortfolio.jsx`: home, projetos, detalhes, sobre e contatos
 - `src/components/BriefingWizard.jsx`: briefing comercial e sua navegação
 - `src/components/BriefingWizard.css`: estilos responsivos do briefing
 - `src/utils/briefing.js`: tipos, validação e mensagem para o WhatsApp
