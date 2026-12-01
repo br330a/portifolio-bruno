@@ -15,11 +15,11 @@ export const projectImages = {
     portrait: true,
   },
   isite: {
-    src: '/projects/isite-financas.jpg', width: 1280, height: 608,
+    src: '/projects/isite-financas.jpg', small: '/projects/isite-financas-760.webp', smallWidth: 760, width: 1280, height: 608,
     alt: 'Interface do ISITE Finanças com indicadores de entradas, saldo e saídas e formulário de nova transação.',
   },
   ritmo: {
-    src: '/projects/ritmo.jpg', width: 1917, height: 906,
+    src: '/projects/ritmo.jpg', small: '/projects/ritmo-760.webp', smallWidth: 760, width: 1917, height: 906,
     alt: 'Tela inicial do RITMO com tarefas do dia, calendário semanal, próximas tarefas e opções de aparência.',
   },
 }

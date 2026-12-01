@@ -13,16 +13,16 @@ Portfólio profissional e comercial de Bruno Minitti, estudante de Engenharia de
 - Serviços (`/servicos/`): serviços, demonstrações, orçamento, processo e FAQ.
 - Navegação persistente com e-mail, GitHub e LinkedIn em todas as páginas; tema claro/escuro.
 - Currículo PDF em `public/curriculo/bruno-minitti.pdf`; substitua quando houver nova versão aprovada. O arquivo é público e contém contato profissional. O cabeçalho `X-Robots-Tag: noindex` solicita que buscadores não indexem o PDF, mas não impede acesso.
-- O Minitti CRM permanece privado; a captura pública é recortada e tem os dados operacionais mascarados de forma irreversível. Não publique credenciais nem dados comerciais. As demais capas de projetos profissionais são ilustrações tipográficas, não capturas da interface.
+- O Minitti CRM permanece privado; a captura pública é recortada e tem os dados operacionais mascarados de forma irreversível. Não publique credenciais nem dados comerciais. As demais capas utilizam capturas fornecidas pelo autor, exceto o Amparo, identificado explicitamente como representação ilustrativa gerada por IA.
 - `src/data/portfolio.js` centraliza os dados dos projetos selecionados, competências e links profissionais.
-- `src/components/ProfessionalPortfolio.jsx` e seu CSS organizam a nova apresentação.
+- As páginas em `src/pages/` compartilham os componentes em `src/components/ProfessionalPortfolio.jsx` e os tokens visuais em `src/index.css`.
 - O briefing, FAQ, serviços, prévias e WhatsApp permanecem disponíveis para potenciais clientes.
 - SEO: HTML de entrada, título, descrição e canonical por rota; imagem social compartilhada, sitemap de todas as páginas públicas e conteúdo básico sem JavaScript. `scripts/build-seo.mjs` gera os diretórios estáticos e a página 404; `wrangler.jsonc` define o tratamento de URLs e erros. Links antigos por âncora continuam encaminhando para as páginas correspondentes.
 
-## Evolução comercial — etapa 05
+## Experiência comercial
 
 - Hero com proposta de valor e chamadas para orçamento e projetos.
-- Diferenciais, serviços com entregáveis, processo em cinco etapas e FAQ comercial.
+- Serviços com entregáveis, caso real, demonstrações, processo em cinco etapas e FAQ comercial.
 - Briefing em três etapas: tipo de site, funcionalidades e informações do negócio.
 - O botão final **abre o WhatsApp com mensagem pré-preenchida**. Não há banco, backend, preços automáticos nem armazenamento das respostas.
 - Projetos FORMA., BRASA. e MIMO. continuam claramente identificados como demonstrações.
@@ -60,23 +60,27 @@ npm run preview
 
 ## Conteúdo e arquivos
 
-- `src/App.jsx`: navegação compartilhada, serviços, projetos demonstrativos e destino do WhatsApp
+- `src/App.jsx`: navegação compartilhada, tema, rodapé e estado da prévia comercial
 - `src/data/routes.js`: catálogo de rotas utilizado pela aplicação e pelo build
-- `src/components/ProfessionalPortfolio.jsx`: home, projetos, detalhes, sobre e contatos
+- `src/pages/`: Home, Projects, ProjectDetails, About e Services
+- `src/components/ProfessionalPortfolio.jsx`: cartões de projetos, imagens, links e contatos compartilhados
+- `src/data/projectImages.js`: imagens e variantes responsivas
+- `src/data/contact.js`: links de contato centralizados
 - `src/components/BriefingWizard.jsx`: briefing comercial e sua navegação
 - `src/components/BriefingWizard.css`: estilos responsivos do briefing
 - `src/utils/briefing.js`: tipos, validação e mensagem para o WhatsApp
 - `tests/briefing.test.js`: testes das regras sem dependências externas
-- `src/App.css`: visual, responsividade, animações e modo escuro
-- `src/index.css`: base CSS
-- `public/projects/*.webp`: capturas otimizadas do FORMA., BRASA. e MIMO.
+- `src/App.css`: estrutura compartilhada, navegação, rodapé, serviços e prévias
+- `src/index.css`: tokens de tema e base CSS
+- `src/components/ProfessionalPortfolio.css`: páginas profissionais e composição dos projetos
+- `public/projects/`: imagens dos projetos, com versões menores para RITMO e ISITE
 - `public/about/bruno-profile.jpg`: retrato usado na seção Sobre
 - `public/social-preview.png`: capa de compartilhamento 1200×630
 - `public/favicon.svg`: identidade BM.
 - `public/_headers`: regras declaradas para a hospedagem de recursos estáticos
 - `public/theme-init.js`: aplica preferência de tema antes da inicialização do React
 
-O WhatsApp está público no código, pois o número será o contato comercial. Para alterá-lo, edite apenas `WHATSAPP_NUMBER` em `src/App.jsx`.
+O WhatsApp está público no código, pois o número será o contato comercial. Para alterá-lo, edite `profile.whatsappNumber` em `src/data/portfolio.js`.
 
 O portfólio diferencia **projetos demonstrativos**, acadêmicos, pessoais e trabalhos para clientes reais. Não utilize depoimentos ou resultados não verificados.
 
@@ -100,7 +104,7 @@ Alguns serviços podem bloquear `iframe` por políticas próprias (`frame-ancest
 
 ### Manutenção
 
-- Mudanças de texto e de projetos comerciais: `src/App.jsx`. Projetos profissionais e links: `src/data/portfolio.js`.
+- Mudanças de texto e de projetos comerciais: `src/pages/Services.jsx`. Projetos profissionais e links: `src/data/portfolio.js`.
 - Capturas e foto: `public/`.
 - Teste sempre em smartphone e desktop após alterações.
 - Não comite `.env` ou credenciais. A variável `SITE_URL` é pública, mas os demais segredos devem ficar no painel de hospedagem.

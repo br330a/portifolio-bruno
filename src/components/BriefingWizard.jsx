@@ -37,7 +37,10 @@ export default function BriefingWizard({ whatsappNumber }) {
 
   const next = () => {
     if (step < 2) setStep((current) => current + 1)
-    else if (!ready) setTriedToFinish(true)
+    else if (!ready) {
+      setTriedToFinish(true)
+      document.getElementById(data.contactName.trim().length < 2 ? 'briefing-name' : 'briefing-business')?.focus()
+    }
   }
 
   const shareUrl = ready ? createBriefingWhatsAppUrl(whatsappNumber, data) : ''
@@ -45,9 +48,9 @@ export default function BriefingWizard({ whatsappNumber }) {
   return (
     <section className="section briefing-section" id="orcamento" aria-labelledby="briefing-title">
       <div className="container briefing-layout">
-        <div className="briefing-intro" data-reveal>
-          <p className="eyebrow">06 / UM BOM PROJETO COMEÇA COM UMA CONVERSA</p>
-          <h2 id="briefing-title">Me conta sua ideia. <em>Eu ajudo a dar forma.</em></h2>
+        <div className="briefing-intro">
+          <p className="eyebrow">ORÇAMENTO</p>
+          <h2 id="briefing-title">Me conte sua ideia.</h2>
           <p>Em poucos passos, você organiza o que precisa. No final, abrimos uma conversa no WhatsApp com um resumo — sem cadastro, compromisso ou orçamento automático.</p>
           <div className="briefing-aside-note"><span className="briefing-note-mark" aria-hidden="true">✳</span><span>Você fala diretamente comigo. Escopo, valores e prazos são definidos depois de entender a necessidade.</span></div>
         </div>

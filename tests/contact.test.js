@@ -29,5 +29,5 @@ test('CTA, ícone flutuante, formulário e menu usam os contatos centralizados',
   assert.match(ui, /href=\{contact\.gmail\}/)
   assert.match(ui, /clipboard\.writeText\(contact\.email\)/)
   assert.match(app, /className="whatsapp-float" href=\{contact\.whatsapp\}/)
-  assert.match(app, /whatsappNumber=\{contact\.whatsappNumber\}/)
+  assert.match(read('../src/pages/Services.jsx'), /whatsappNumber=\{contact\.whatsappNumber\}/)
 })

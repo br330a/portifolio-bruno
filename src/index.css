@@ -1,18 +1,40 @@
 :root {
-  font-family: 'Inter', sans-serif;
-  color: #171b1a;
-  background: #f7f8f5;
+  font-family: Inter,system-ui,sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  --background: #f7f8f4;
+  --surface: #fff;
+  --surface-alt: #edf0e9;
+  --text: #1a2622;
+  --muted: #52635b;
+  --accent: #245d4e;
+  --accent-on: #fff;
+  --accent-light: #e0ebe1;
+  --accent-soft: var(--accent-light);
+  --border: #d7ded5;
+  --shadow: 0 10px 32px #152b2010;
+  --header-background: var(--background);
+  --outline: var(--border);
+  --lime: #d0e890;
+  --case-background: var(--surface);
+  color-scheme: light;
+  color: var(--text);
+  background: var(--background);
+}
 
-  --background: #f7f8f5;
-  --surface: #ffffff;
-  --text: #171b1a;
-  --muted: #737b76;
-  --accent: #245a50;
-  --accent-soft: #edf4f1;
-  --border: #e2e7e2;
+:root[data-theme='dark'] {
+  --background: #111b17;
+  --surface: #19251e;
+  --surface-alt: #223127;
+  --text: #eff3eb;
+  --muted: #b6c4b9;
+  --accent: #bcdf9e;
+  --accent-on: #14251c;
+  --accent-light: #304534;
+  --border: #3b4d41;
+  --shadow: 0 10px 32px #0003;
+  color-scheme: dark;
 }
 
 * {
@@ -21,13 +43,25 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 100px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   background: var(--background);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
 }
 
 a {
@@ -35,48 +69,57 @@ a {
   text-decoration: none;
 }
 
-button,
-a {
+button,input,textarea,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,a,input,textarea,select,summary {
   -webkit-tap-highlight-color: transparent;
 }
 
 img {
   max-width: 100%;
+  display: block;
 }
 
-a:focus-visible {
-  outline: 3px solid var(--accent);
+h1,h2,h3,p,ul,figure {
+  margin: 0;
+}
+
+h1,h2,h3 {
+  font-family: Manrope,Inter,system-ui,sans-serif;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+p {
+  line-height: 1.65;
+}
+
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-h1,
-h2,
-h3,
-p,
-ul {
-  margin-top: 0;
-}
-
-h1,
-h2,
-h3 {
-  font-family: 'Manrope', sans-serif;
-}
-
 ::selection {
-  background: #b9d4c8;
-  color: #171b1a;
+  background: var(--accent-light);
+  color: var(--text);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }

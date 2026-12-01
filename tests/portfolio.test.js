@@ -46,7 +46,7 @@ test('origem canônica padrão é válida e URLs com caminho ou segredos são re
 })
 
 test('seções e links internos possuem destinos correspondentes no código', () => {
-  const sources = ['../src/App.jsx', '../src/components/ProfessionalPortfolio.jsx', '../src/components/BriefingWizard.jsx']
+  const sources = ['../src/App.jsx', '../src/components/ProfessionalPortfolio.jsx', '../src/components/BriefingWizard.jsx', '../src/pages/Home.jsx', '../src/pages/Projects.jsx', '../src/pages/ProjectDetails.jsx', '../src/pages/About.jsx', '../src/pages/Services.jsx']
     .map(path => readFileSync(new URL(path, import.meta.url), 'utf8')).join('\n')
   const ids = new Set([...sources.matchAll(/\bid="([\w-]+)"/g)].map(match => match[1]))
   const links = [...sources.matchAll(/href="#([\w-]+)"/g)].map(match => match[1])

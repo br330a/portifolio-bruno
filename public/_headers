@@ -11,3 +11,9 @@
 /curriculo/*
   Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: noindex
+
+/projects/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/social-preview.png
+  Cache-Control: public, max-age=0, must-revalidate

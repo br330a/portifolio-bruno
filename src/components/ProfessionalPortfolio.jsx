@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, selectedProjects, skillGroups } from '../data/portfolio.js'
+import { profile } from '../data/portfolio.js'
 import { projectPath } from '../data/routes.js'
 import { contact } from '../data/contact.js'
 import { projectImages } from '../data/projectImages.js'
@@ -61,88 +61,35 @@ export function SocialLinks() {
   </div>
 }
 
-const covers = {
-  'advanced-pilates': { word: 'Advanced', line: 'PILATES & FISIOTERAPIA', mark: 'AP' },
-  amparo: { word: 'Amparo', line: 'VISÃO COMPUTACIONAL', mark: 'A' },
-  'minitti-crm': { word: 'Minitti CRM', line: 'GESTÃO COMERCIAL', mark: 'M' },
-  studylens: { word: 'StudyLens', line: 'IA APLICADA À EDUCAÇÃO', mark: 'S' },
-  isite: { word: 'ISITE Finanças', line: 'GESTÃO FINANCEIRA', mark: 'I' },
-  ritmo: { word: 'RITMO', line: 'ORGANIZAÇÃO PESSOAL', mark: 'R' },
+export function ProjectCover({ project, detail = false }) {
+  const image = projectImages[project.id] || (project.id === 'minitti-crm' ? { src: '/projects/minitti-crm-redacted.webp', width: 1320, height: 486, alt: 'Central diária do Minitti CRM com dados operacionais ocultados' } : null)
+  return <figure className={`project-figure project-figure-${project.id}${detail ? ' project-figure-detail' : ''}`}>
+    <div className={`portfolio-cover cover-${project.id}${image?.portrait ? ' cover-portrait' : ''}`}>
+      {image && <div className="image-frame"><img src={image.src} alt={image.alt} width={image.width} height={image.height} srcSet={image.small ? `${image.small} ${image.smallWidth}w, ${image.src} ${image.width}w` : undefined} sizes={image.small ? (detail ? '(max-width: 520px) 90vw, 1000px' : '(max-width: 520px) 88vw, (max-width: 850px) 44vw, 520px') : undefined} loading={detail ? 'eager' : 'lazy'} decoding="async" onError={event => { event.currentTarget.hidden = true; event.currentTarget.parentElement.classList.add('image-unavailable') }} /><span className="image-fallback" aria-hidden="true">{project.name}</span></div>}
+      {!image && <span>{project.name}</span>}
+    </div>
+    {projectImages[project.id]?.caption && <figcaption className="project-image-caption">{projectImages[project.id].caption}</figcaption>}
+    {project.id === 'minitti-crm' && <figcaption className="project-image-caption">Dados operacionais ocultados.</figcaption>}
+  </figure>
 }
 
-function ProjectCover({ project }) {
-  const cover = covers[project.id]
-  const image = projectImages[project.id]
-  if (image) return <div className={`portfolio-cover cover-screenshot cover-project-image cover-${project.id}${image.portrait ? ' cover-portrait' : ''}`}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" /></div>
-  if (project.id === 'minitti-crm') return <div className="portfolio-cover cover-screenshot"><img src="/projects/minitti-crm-redacted.webp" alt="Captura real da central diária do Minitti CRM com dados operacionais ocultados" loading="lazy" decoding="async" width="1320" height="486" /><span>Dados operacionais ocultados</span></div>
-  return <div className={`portfolio-cover cover-${project.id}`} aria-hidden="true"><span className="cover-mark">{cover.mark}</span><div><strong>{cover.word}</strong><span>{cover.line}</span></div><i /></div>
+export function ProjectLinks({ project }) {
+  return <div className="detail-links">{project.links.map((link, index) => <a className={`button ${index === 0 ? 'button-primary' : 'button-outline'}`} key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}{!project.links.length && <p className="project-private">Projeto privado · acesso e código não disponibilizados.</p>}</div>
 }
 
-function ProjectCard({ project }) {
+export function ProjectCard({ project }) {
   return <article className="portfolio-card">
     <a className="portfolio-card-cover" href={projectPath(project.id)} aria-label={`Conhecer ${project.name}`}><ProjectCover project={project} /></a>
     <div className="portfolio-card-body">
-      {projectImages[project.id]?.caption && <p className="project-image-caption">{projectImages[project.id].caption}</p>}
-      <p className="project-kind">{project.kind}</p>
+      <p className="project-kind">{project.kind} <span>· 2026</span></p>
       <h3><a href={projectPath(project.id)}>{project.name}</a></h3>
       <p className="project-summary">{project.description}</p>
-      <a className="project-detail-link" href={projectPath(project.id)}>Conhecer projeto <span aria-hidden="true">↗</span></a>
+      <p className="project-stack">{project.tags.slice(0, 3).join(' · ')}</p>
+      <div className="project-card-actions"><a className="project-detail-link" href={projectPath(project.id)}>Ver projeto <span aria-hidden="true">↗</span></a>{project.links.length > 0 && <a className="project-external" href={project.links[0].url} target="_blank" rel="noopener noreferrer" aria-label={`${project.links[0].label} — ${project.name}`}>{project.links[0].label} ↗</a>}</div>
     </div>
   </article>
 }
 
-export function HomePage() {
-  return <>
-    <section className="hero-section home-hero">
-      <div className="container home-hero-grid">
-        <div className="hero-content">
-          <p className="eyebrow"><span className="status-dot"/> Engenharia de Software · FIAP</p>
-          <h1>Olá, sou <em>Bruno.</em></h1>
-          <p className="hero-description">Desenvolvo soluções digitais com foco em funcionalidade, qualidade e experiência do usuário.</p>
-          <p className="home-availability">Estudante de Engenharia de Software · Aberto a estágios</p>
-          <div className="hero-buttons"><a className="button button-primary" href="/projetos/">Ver projetos <span aria-hidden="true">↗</span></a><a className="button button-outline" href={profile.resume} target="_blank" rel="noopener noreferrer">Currículo (PDF) <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div className="home-portrait"><img src="/about/bruno-profile.jpg" alt="Retrato de Bruno Minitti" width="320" height="320" fetchPriority="high" decoding="async" /></div>
-      </div>
-    </section>
-    <section className="section home-projects" aria-labelledby="home-projects-title">
-      <div className="container"><div className="section-header"><div><p className="eyebrow">PORTFÓLIO</p><h2 id="home-projects-title">Projetos selecionados.</h2></div><a className="inline-link" href="/projetos/">Ver todos os projetos ↗</a></div>
-      <div className="portfolio-card-grid">{selectedProjects.slice(0, 3).map(project => <ProjectCard key={project.id} project={project} />)}</div></div>
-    </section>
-    <section className="home-contact" id="contato"><div className="container home-contact-inner"><div><h2>Vamos conversar?</h2><p>Sobre uma oportunidade, colaboração ou um novo site.</p></div><div className="home-contact-actions"><a className="button button-primary" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">Entrar em contato ↗</a><a className="button button-outline" href="/servicos/">Conhecer meus serviços ↗</a></div></div></section>
-  </>
-}
-
-const filters = ['Todos', 'Acadêmicos', 'Pessoais', 'Comerciais']
-function category(project) {
-  if (project.kind.includes('acadêmico')) return 'Acadêmicos'
-  if (project.kind.includes('pessoal')) return 'Pessoais'
-  return 'Comerciais'
-}
-export function ProjectsPage() {
-  const [filter, setFilter] = useState('Todos')
-  const visible = selectedProjects.filter(project => filter === 'Todos' || category(project) === filter)
-  return <section className="container page-intro project-page"><p className="eyebrow">PORTFÓLIO</p><h1>Projetos.</h1><p className="page-lead">Trabalhos acadêmicos, sistemas pessoais e experiências com clientes. Conheça as soluções e minhas contribuições.</p>
-    <div className="project-filters" role="group" aria-label="Filtrar projetos">{filters.map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div>
-    <p className="project-count" aria-live="polite">{visible.length} {visible.length === 1 ? 'projeto' : 'projetos'}</p>
-    <div className="portfolio-card-grid">{visible.map(project => <ProjectCard key={project.id} project={project} />)}</div>
-    <p className="project-more">Quer conhecer também as demonstrações comerciais? <a className="inline-link" href="/servicos/#demonstracoes">Explore meus serviços ↗</a></p>
-  </section>
-}
-
-export function ProjectPage({ project }) {
-  return <article className="container page-intro project-detail-page">
-    <a className="detail-back" href="/projetos/">← Todos os projetos</a>
-    <p className="eyebrow">{project.kind}</p><h1>{project.name}.</h1><p className="page-lead">{project.description}</p>
-    <div className="detail-cover"><ProjectCover project={project}/></div>
-    {projectImages[project.id]?.caption && <p className="project-image-caption detail-image-caption">{projectImages[project.id].caption}</p>}
-    <div className="project-detail-grid"><div><h2>Minha contribuição</h2><p>{project.contribution}</p>{project.evidence && <><h2>Resultados e contexto</h2><p>{project.evidence}</p></>}</div><aside><h2>Tecnologias do projeto</h2><ul className="professional-tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul><div className="detail-links">{project.links.map(link => <a className="button button-outline" key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}{!project.links.length && <p className="project-private">Projeto privado. Não disponibilizo dados nem acesso público à aplicação.</p>}</div></aside></div>
-    <a className="inline-link" href="/projetos/">Explorar outros projetos ↗</a>
-  </article>
-}
-
-export function AboutPage() {
-  return <section className="container page-intro about-page"><p className="eyebrow">SOBRE MIM</p><h1>Da robótica ao software.</h1><div className="about-intro"><img src="/about/bruno-profile.jpg" alt="Retrato de Bruno Minitti" width="128" height="128" decoding="async"/><div><p>Sou Bruno Minitti, estudante de Engenharia de Software na FIAP e desenvolvedor web independente de Jundiaí, SP. Gosto de transformar problemas em soluções funcionais, com atenção à usabilidade, testes e qualidade.</p><p>Busco minha primeira oportunidade de estágio em tecnologia, enquanto continuo desenvolvendo projetos independentes.</p><a className="inline-link" href={profile.resume} target="_blank" rel="noopener noreferrer">Acessar currículo (PDF) ↗</a></div></div>
-    <div className="about-detail-grid" id="carreira"><div><h2>Minha trajetória</h2><div className="career-timeline"><article><span>2026 — 2029 (previsão)</span><h3>Engenharia de Software · FIAP</h3><p>Bacharelado em andamento, com projetos de software, inteligência artificial, requisitos e qualidade.</p></article><article><span>2025 — atual</span><h3>Mentor voluntário · Alta Voltagem FTC</h3><p>Ensino de fundamentos de programação, pensamento computacional e apoio estratégico. A equipe conquistou o Inspire Award no Run for the Robots Premier Event, Kentucky, EUA, em 2026.</p><a className="inline-link" href="https://ftc-events.firstinspires.org/2025/team/25706" target="_blank" rel="noopener noreferrer">Registro oficial ↗</a></article><article><span>2019 — 2025</span><h3>Programador · Robótica competitiva</h3><p>BIOS, Elétron e Alta Voltagem (TBR, FLL e FTC). Java, sensores, sistemas autônomos, PID, odometria e testes. Participação na criação da equipe FTC #25706.</p></article></div></div><div className="career-skills"><h2>Conhecimentos técnicos</h2><p>Tecnologias e fundamentos que utilizo em projetos, com diferentes níveis de autonomia.</p>{skillGroups.map(group => <div className="career-skill-group" key={group.title}><h3>{group.title}</h3><ul className="professional-tags">{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>)}<p className="about-languages">Português nativo · Inglês intermediário</p></div></div>
-  </section>
+export function ContactSection() {
+  return <section className="home-contact" id="contato"><div className="container home-contact-inner"><div><p className="eyebrow">CONTATO</p><h2>Vamos conversar?</h2><p>Sobre uma oportunidade, colaboração ou um novo site.</p></div><div className="home-contact-actions"><a className="button button-primary" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">Entrar em contato ↗</a><a className="button button-outline" href="/servicos/">Conhecer meus serviços ↗</a></div></div></section>
 }
