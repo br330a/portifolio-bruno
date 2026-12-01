@@ -44,6 +44,7 @@ const projects = [
 const services = [
   {
     number: '01',
+    siteType: 'institucional',
     title: 'Sites institucionais',
     description: 'Seu negócio apresentado com clareza, personalidade e caminhos simples para o contato.',
     icon: '◇',
@@ -51,6 +52,7 @@ const services = [
   },
   {
     number: '02',
+    siteType: 'landing',
     title: 'Landing pages',
     description: 'Uma página com mensagem direta, estrutura estratégica e uma ação principal bem definida.',
     icon: '↗',
@@ -58,6 +60,7 @@ const services = [
   },
   {
     number: '03',
+    siteType: 'reformulacao',
     title: 'Reformulação de sites',
     description: 'Uma nova experiência para organizar, modernizar e facilitar o uso de um site existente.',
     icon: '✳',
@@ -286,11 +289,13 @@ export function ProjectPreviewDialog({ project, device, onDeviceChange, onClose 
 
 
 export function ServicesPage({ openPreview }) {
+  const [siteType, setSiteType] = useState('institucional')
   return <>
+        <nav className="services-jump-nav container" aria-label="Nesta página"><span>Nesta página</span><a href="#servicos">Serviços</a><a href="#demonstracoes">Demonstrações</a><a href="#processo">Processo</a><a href="#orcamento">Orçamento</a><a href="#duvidas">Dúvidas</a></nav>
         <section className="section services-section" id="servicos">
           <div className="container">
             <div className="section-header" >
-              <div><p className="eyebrow">DESENVOLVIMENTO WEB</p><h1>Seu negócio, na web.</h1><p>Sites responsivos e funcionais, com identidade própria e um caminho simples para o contato.</p><a className="button button-primary" href="#orcamento">Solicitar orçamento ↗</a></div>
+              <div><p className="eyebrow">DESENVOLVIMENTO WEB</p><h1>Seu negócio, na web.</h1><p>Sites responsivos e funcionais, com identidade própria e um caminho simples para o contato.</p><div className="service-hero-actions"><a className="button button-primary" href="#orcamento">Solicitar orçamento <span aria-hidden="true">↗</span></a><a className="button button-outline" href="#demonstracoes">Explorar demonstrações <span aria-hidden="true">↓</span></a></div></div>
             </div>
             <div className="services-grid">
               {services.map((service) => <article className="service-card" key={service.number} >
@@ -300,7 +305,7 @@ export function ServicesPage({ openPreview }) {
 
 
                 <ul className="service-includes">{service.includes.map((item) => <li key={item}>{item}</li>)}</ul>
-                <a className="service-link" href="#orcamento">Conversar sobre este serviço <span aria-hidden="true">↗</span></a>
+                <a className="service-link" href="#orcamento" onClick={() => setSiteType(service.siteType)}>Conversar sobre este serviço <span aria-hidden="true">↗</span></a>
               </article>)}
             </div>
 
@@ -330,7 +335,7 @@ export function ServicesPage({ openPreview }) {
           </div>
         </section>
 
-        <BriefingWizard whatsappNumber={contact.whatsappNumber} />
+        <BriefingWizard whatsappNumber={contact.whatsappNumber} siteType={siteType} onSiteTypeChange={setSiteType} />
 
         <section className="section faq-section" id="duvidas">
           <div className="container faq-grid">

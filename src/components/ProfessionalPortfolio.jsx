@@ -77,12 +77,13 @@ export function ProjectLinks({ project }) {
   return <div className="detail-links">{project.links.map((link, index) => <a className={`button ${index === 0 ? 'button-primary' : 'button-outline'}`} key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}{!project.links.length && <p className="project-private">Projeto privado · acesso e código não disponibilizados.</p>}</div>
 }
 
-export function ProjectCard({ project }) {
+export function ProjectCard({ project, headingLevel = 'h3' }) {
+  const Heading = headingLevel
   return <article className="portfolio-card">
     <a className="portfolio-card-cover" href={projectPath(project.id)} aria-label={`Conhecer ${project.name}`}><ProjectCover project={project} /></a>
     <div className="portfolio-card-body">
       <p className="project-kind">{project.kind} <span>· 2026</span></p>
-      <h3><a href={projectPath(project.id)}>{project.name}</a></h3>
+      <Heading className="portfolio-card-title"><a href={projectPath(project.id)}>{project.name}</a></Heading>
       <p className="project-summary">{project.description}</p>
       <p className="project-stack">{project.tags.slice(0, 3).join(' · ')}</p>
       <div className="project-card-actions"><a className="project-detail-link" href={projectPath(project.id)}>Ver projeto <span aria-hidden="true">↗</span></a>{project.links.length > 0 && <a className="project-external" href={project.links[0].url} target="_blank" rel="noopener noreferrer" aria-label={`${project.links[0].label} — ${project.name}`}>{project.links[0].label} ↗</a>}</div>

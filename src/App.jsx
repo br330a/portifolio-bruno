@@ -39,7 +39,7 @@ function App() {
   const [previewDevice, setPreviewDevice] = useState('desktop')
   const closePreview = useCallback(() => setActiveProject(null), [])
   const openPreview = useCallback((project) => {
-    setPreviewDevice('desktop')
+    setPreviewDevice(window.matchMedia('(max-width: 600px)').matches ? 'mobile' : 'desktop')
     setActiveProject(project)
   }, [])
 
@@ -83,7 +83,9 @@ function App() {
     <>
       <a className="skip-link" href="#inicio">Ir para o conteúdo</a>
 
-      <header ref={headerRef} className="site-header">
+      <header ref={headerRef} className="site-header" onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+      }}>
         <div className="container header-inner">
           <a className="brand" href="/" aria-label="Bruno Minitti, início">Bruno<span>.</span></a>
           <nav id="main-navigation" className={`header-nav ${menuOpen ? 'header-nav-open' : ''}`} aria-label="Navegação principal">

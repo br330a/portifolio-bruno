@@ -573,3 +573,4 @@
     transform: none;
   }
 }
+.briefing-direct-contact { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 44px; margin-top: 12px; }

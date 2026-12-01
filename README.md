@@ -7,7 +7,7 @@ Portfólio profissional e comercial de Bruno Minitti, estudante de Engenharia de
 ## Apresentação profissional
 
 - Projetos selecionados: Advanced Studio Pilates, Amparo, Minitti CRM, StudyLens, ISITE Finanças e RITMO.
-- Home (`/`): apresentação curta, três projetos selecionados e contato.
+- Home (`/`): apresentação, acesso direto às demonstrações comerciais, três projetos selecionados, forma de trabalho e contato.
 - Projetos (`/projetos/`): filtros e páginas individuais em `/projetos/<id>/`.
 - Sobre (`/sobre/`): trajetória, competências e currículo.
 - Serviços (`/servicos/`): serviços, demonstrações, orçamento, processo e FAQ.
@@ -16,6 +16,9 @@ Portfólio profissional e comercial de Bruno Minitti, estudante de Engenharia de
 - O Minitti CRM permanece privado; a captura pública é recortada e tem os dados operacionais mascarados de forma irreversível. Não publique credenciais nem dados comerciais. As demais capas utilizam capturas fornecidas pelo autor, exceto o Amparo, identificado explicitamente como representação ilustrativa gerada por IA.
 - `src/data/portfolio.js` centraliza os dados dos projetos selecionados, competências e links profissionais.
 - As páginas em `src/pages/` compartilham os componentes em `src/components/ProfessionalPortfolio.jsx` e os tokens visuais em `src/index.css`.
+- A página de serviços oferece atalhos para demonstrações, processo, orçamento e dúvidas.
+- Ao selecionar um serviço, o briefing mantém o tipo escolhido. Há também contato direto pelo WhatsApp, sem preencher o formulário.
+- As prévias abrem inicialmente no modo celular em telas de até 600 px. A navegação por teclado fecha o menu ao sair do cabeçalho e retorna o foco ao voltar etapas do briefing.
 - O briefing, FAQ, serviços, prévias e WhatsApp permanecem disponíveis para potenciais clientes.
 - SEO: HTML de entrada, título, descrição e canonical por rota; imagem social compartilhada, sitemap de todas as páginas públicas e conteúdo básico sem JavaScript. `scripts/build-seo.mjs` gera os diretórios estáticos e a página 404; `wrangler.jsonc` define o tratamento de URLs e erros. Links antigos por âncora continuam encaminhando para as páginas correspondentes.
 

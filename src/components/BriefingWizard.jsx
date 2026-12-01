@@ -6,28 +6,35 @@ import {
   createBriefingWhatsAppUrl,
   isBriefingValid,
 } from '../utils/briefing'
+import { contact } from '../data/contact.js'
 import './BriefingWizard.css'
 
 const stepNames = ['Seu projeto', 'O que precisa', 'Vamos conversar']
 
-export default function BriefingWizard({ whatsappNumber }) {
+export default function BriefingWizard({ whatsappNumber, siteType, onSiteTypeChange }) {
   const [step, setStep] = useState(0)
-  const [data, setData] = useState(createInitialBriefing)
+  const [formData, setData] = useState(createInitialBriefing)
+  const data = { ...formData, siteType: siteType ?? formData.siteType }
   const [triedToFinish, setTriedToFinish] = useState(false)
   const headingRef = useRef(null)
   const wizardRef = useRef(null)
+  const previousStep = useRef(step)
   const ready = isBriefingValid(data)
   const activeType = SITE_TYPES.find((option) => option.id === data.siteType)
   const selectedFeatures = FEATURE_OPTIONS.filter((option) => data.features.includes(option.id))
 
   useEffect(() => {
-    if (step === 0) return
+    if (previousStep.current === step) return
+    previousStep.current = step
     headingRef.current?.focus({ preventScroll: true })
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     wizardRef.current?.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' })
   }, [step])
 
-  const update = (field, value) => setData((current) => ({ ...current, [field]: value }))
+  const update = (field, value) => {
+    if (field === 'siteType' && onSiteTypeChange) onSiteTypeChange(value)
+    else setData((current) => ({ ...current, [field]: value }))
+  }
   const toggleFeature = (id) => setData((current) => ({
     ...current,
     features: current.features.includes(id)
@@ -52,6 +59,7 @@ export default function BriefingWizard({ whatsappNumber }) {
           <p className="eyebrow">ORÇAMENTO</p>
           <h2 id="briefing-title">Me conte sua ideia.</h2>
           <p>Em poucos passos, você organiza o que precisa. No final, abrimos uma conversa no WhatsApp com um resumo — sem cadastro, compromisso ou orçamento automático.</p>
+          <a className="briefing-direct-contact inline-link" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">Prefere conversar direto? Abrir WhatsApp <span aria-hidden="true">↗</span></a>
           <div className="briefing-aside-note"><span className="briefing-note-mark" aria-hidden="true">✳</span><span>Você fala diretamente comigo. Escopo, valores e prazos são definidos depois de entender a necessidade.</span></div>
         </div>
 
