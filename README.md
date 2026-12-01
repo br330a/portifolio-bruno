@@ -1,6 +1,19 @@
 # Portfólio — Bruno Minitti
 
-Portfólio comercial de desenvolvimento web, com projetos demonstrativos **FORMA.**, **BRASA.** e **MIMO.**, contato pelo WhatsApp e prévias interativas.
+Portfólio profissional e comercial de Bruno Minitti, estudante de Engenharia de Software na FIAP e desenvolvedor web independente. A página reúne projetos reais, acadêmicos e pessoais, trajetória na robótica, competências e currículo, além dos serviços comerciais e das demonstrações **FORMA.**, **BRASA.** e **MIMO.**.
+
+**Acesse:** https://portifolio-bruno.brunogoncalvesminitti.workers.dev/
+
+## Apresentação profissional
+
+- Projetos selecionados: Advanced Studio Pilates, Amparo, Minitti CRM, StudyLens, ISITE Finanças e RITMO.
+- Seção de carreira com formação, mentoria, robótica, competências e contatos.
+- Currículo PDF em `public/curriculo/bruno-minitti.pdf`; substitua quando houver nova versão aprovada. O arquivo é público e contém contato profissional. O cabeçalho `X-Robots-Tag: noindex` solicita que buscadores não indexem o PDF, mas não impede acesso.
+- O Minitti CRM permanece privado; não publique credenciais, dados comerciais ou capturas com informações reais.
+- `src/data/portfolio.js` centraliza os dados dos projetos selecionados, competências e links profissionais.
+- `src/components/ProfessionalPortfolio.jsx` e seu CSS organizam a nova apresentação.
+- O briefing, FAQ, serviços, prévias e WhatsApp permanecem disponíveis para potenciais clientes.
+- SEO: título, descrição, imagem social, canonical e sitemap alinhados à URL de produção; conteúdo básico acessível sem JavaScript.
 
 ## Evolução comercial — etapa 05
 
@@ -59,7 +72,7 @@ npm run preview
 
 O WhatsApp está público no código, pois o número será o contato comercial. Para alterá-lo, edite apenas `WHATSAPP_NUMBER` em `src/App.jsx`.
 
-O portfólio diferencia **projetos demonstrativos** de trabalhos para clientes reais. Não utilize depoimentos ou resultados não verificados.
+O portfólio diferencia **projetos demonstrativos**, acadêmicos, pessoais e trabalhos para clientes reais. Não utilize depoimentos ou resultados não verificados.
 
 ## Publicação no Cloudflare Workers
 
@@ -71,7 +84,7 @@ Na raiz do projeto, após `npm run test` e `npm run lint`, execute:
 SITE_URL="https://portifolio-bruno.brunogoncalvesminitti.workers.dev" npm run build && npx wrangler deploy --assets ./dist --name portifolio-bruno
 ```
 
-Esse comando mantém o mesmo Worker e configura as URLs absolutas para Open Graph, canonical e `sitemap.xml`. A variável `SITE_URL` é pública e usada somente durante o build. No final, verifique a página, o formulário de briefing, `/sitemap.xml` e `/social-preview.png`.
+Esse comando mantém o mesmo Worker e configura as URLs absolutas para Open Graph, canonical e `sitemap.xml`. A variável `SITE_URL` é pública e usada somente durante o build. A URL pública atual é o padrão de produção; canonical, Open Graph e sitemap devem usar a mesma origem. No final, verifique a página, o formulário de briefing, `/sitemap.xml` e `/social-preview.png`.
 
 ### Segurança e serviços externos
 
@@ -81,7 +94,7 @@ Alguns serviços podem bloquear `iframe` por políticas próprias (`frame-ancest
 
 ### Manutenção
 
-- Mudanças de texto e de projetos: `src/App.jsx`.
+- Mudanças de texto e de projetos comerciais: `src/App.jsx`. Projetos profissionais e links: `src/data/portfolio.js`.
 - Capturas e foto: `public/`.
 - Teste sempre em smartphone e desktop após alterações.
 - Não comite `.env` ou credenciais. A variável `SITE_URL` é pública, mas os demais segredos devem ficar no painel de hospedagem.

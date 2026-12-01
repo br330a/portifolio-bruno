@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import BriefingWizard from './components/BriefingWizard'
+import { ProfessionalHero, SelectedProjects, CareerSection, ProfileLinks } from './components/ProfessionalPortfolio'
+import { profile } from './data/portfolio'
 
 // Altere somente este número caso use outro WhatsApp no futuro.
 const WHATSAPP_NUMBER = '5511995038969'
@@ -96,7 +98,7 @@ const faq = [
   { question: 'O site vai funcionar no celular?', answer: 'Sim. A experiência responsiva faz parte do meu processo de desenvolvimento. Testamos a navegação em diferentes tamanhos de tela.' },
   { question: 'Preciso ter domínio e hospedagem?', answer: 'Não precisa ter tudo configurado antes de conversarmos. Podemos definir juntos a melhor forma de publicar. O domínio deve ficar sob sua titularidade; custos recorrentes são esclarecidos na proposta.' },
   { question: 'Posso pedir alterações depois?', answer: 'As rodadas de revisão são combinadas no escopo inicial. Melhorias, conteúdo novo e manutenção depois da entrega podem ser orçados separadamente, quando necessário.' },
-  { question: 'Você também faz lojas e agendamentos?', answer: 'Podemos avaliar catálogos, experiências de agendamento e integrações conforme a necessidade. Os projetos do portfólio são demonstrações e não representam plataformas reais de pagamento ou reserva.' },
+  { question: 'Você também faz lojas e agendamentos?', answer: 'Podemos avaliar catálogos, experiências de agendamento e integrações conforme a necessidade. As três demonstrações comerciais não representam plataformas reais de pagamento ou reserva.' },
 ]
 
 function ThemeIcon({ theme }) {
@@ -458,6 +460,7 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#inicio">Ir para o conteúdo</a>
       <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress / 100})` }} aria-hidden="true" />
 
       <header className="site-header">
@@ -465,11 +468,11 @@ function App() {
           <a className="brand" href="#inicio" onClick={closeMenu} aria-label="Bruno Minitti, voltar ao início">Bruno Minitti<span>.</span></a>
           <nav id="main-navigation" className={`header-nav ${menuOpen ? 'header-nav-open' : ''}`} aria-label="Navegação principal">
             <a href="#projetos" onClick={closeMenu}>Projetos</a>
+            <a href="#carreira" onClick={closeMenu}>Carreira</a>
             <a href="#servicos" onClick={closeMenu}>Serviços</a>
-            <a href="#diferenciais" onClick={closeMenu}>Diferenciais</a>
-            <a href="#processo" onClick={closeMenu}>Processo</a>
-            <a href="#duvidas" onClick={closeMenu}>Dúvidas</a>
+            <a href="#demonstracoes" onClick={closeMenu}>Demonstrações</a>
             <a href="#sobre" onClick={closeMenu}>Sobre</a>
+            <a href="#orcamento" onClick={closeMenu} className="mobile-contact-link">Pedir orçamento ↗</a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="mobile-contact-link">Falar no WhatsApp ↗</a>
           </nav>
           <div className="header-actions">
@@ -484,56 +487,32 @@ function App() {
         </div>
       </header>
 
-      <main id="inicio">
+      <main id="inicio" tabIndex={-1}>
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-content" data-reveal>
-              <div className="eyebrow hero-eyebrow"><span className="status-dot" /> DESENVOLVEDOR WEB · JUNDIAÍ, SP</div>
-              <h1>O seu negócio tem uma história. <em>Vamos mostrar isso ao mundo.</em></h1>
-              <p className="hero-description">Desenvolvo sites personalizados para apresentar seu negócio, valorizar o que você faz e facilitar o caminho entre quem te encontra e quem entra em contato.</p>
+              <div className="eyebrow hero-eyebrow"><span className="status-dot" /> ENGENHARIA DE SOFTWARE · FIAP · JUNDIAÍ, SP</div>
+              <h1>Engenharia de Software, <em>na prática.</em></h1>
+              <p className="hero-description">Sou Bruno Minitti, estudante de Engenharia de Software na FIAP e desenvolvedor web independente. Trabalho com projetos, requisitos, testes e experiência do usuário, do planejamento à publicação.</p>
               <div className="hero-buttons">
-                <a className="button button-primary" href="#orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a>
-                <a className="button button-outline" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
+                <a className="button button-primary" href="#projetos">Conhecer meus projetos <span aria-hidden="true">↗</span></a>
+                <a className="button button-outline" href="#orcamento">Preciso de um site <span aria-hidden="true">↗</span></a>
               </div>
-              <div className="hero-caption"><span className="caption-line" /> PROJETO SOB MEDIDA · CONTATO DIRETO · FOCO NO MOBILE.</div>
+              <div className="hero-caption"><span className="caption-line" /> ABERTO A ESTÁGIOS · DESENVOLVIMENTO WEB INDEPENDENTE</div>
             </div>
 
-            <div className="hero-showcase" data-reveal aria-label="Prévia dos projetos FORMA., BRASA. e MIMO.">
-              <div className="showcase-orbit showcase-orbit-one" aria-hidden="true" />
-              <div className="showcase-orbit showcase-orbit-two" aria-hidden="true" />
-              <a className="showcase-window showcase-window-tertiary" href={projects[2].url} target="_blank" rel="noopener noreferrer" aria-label="Visitar demonstração do MIMO.">
-                <span className="window-bar" aria-hidden="true"><i /><i /><i /><small>MIMO.</small></span>
-                <img src={projects[2].image} alt="Prévia do site MIMO." decoding="async" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-              </a>
-              <a className="showcase-window showcase-window-main" href={projects[0].url} target="_blank" rel="noopener noreferrer" aria-label="Visitar demonstração do FORMA.">
-                <span className="window-bar" aria-hidden="true"><i /><i /><i /><small>FORMA.</small></span>
-                <img src={projects[0].image} alt="Prévia do site FORMA." fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-              </a>
-              <a className="showcase-window showcase-window-secondary" href={projects[1].url} target="_blank" rel="noopener noreferrer" aria-label="Visitar demonstração do BRASA.">
-                <span className="window-bar" aria-hidden="true"><i /><i /><i /><small>BRASA.</small></span>
-                <img src={projects[1].image} alt="Prévia do site BRASA." decoding="async" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-              </a>
-              <div className="showcase-stamp"><span>03</span> projetos<br />para explorar <span aria-hidden="true">↗</span></div>
-            </div>
+            <ProfessionalHero />
           </div>
-          <div className="container hero-bottom"><span>FEITO COM INTENÇÃO, NÃO COM TEMPLATE.</span><a href="#projetos">DESLIZE PARA EXPLORAR ↓</a></div>
+          <div className="container hero-bottom"><span>DESENVOLVIMENTO · QUALIDADE · EXPERIÊNCIA DO USUÁRIO</span><a href="#projetos">DESLIZE PARA EXPLORAR ↓</a></div>
         </section>
 
-        <section className="section projects-section" id="projetos">
-          <div className="container">
-            <div className="section-header" data-reveal>
-              <div><p className="eyebrow">01 / TRABALHOS SELECIONADOS</p><h2>Projetos que <em>falam por si.</em></h2></div>
-              <p>Experiências desenvolvidas para explorar como uma presença digital pode refletir a identidade de um negócio.</p>
-            </div>
-            <div className="projects-stack">{projects.map((project) => <ProjectCard key={project.id} project={project} onPreview={openPreview} />)}</div>
-            <p className="projects-disclaimer">FORMA., BRASA. e MIMO. são projetos conceituais de demonstração, não trabalhos contratados por estabelecimentos reais.</p>
-          </div>
-        </section>
+        <SelectedProjects />
+        <CareerSection />
 
         <section className="section differences-section" id="diferenciais">
           <div className="container">
             <div className="section-header" data-reveal>
-              <div><p className="eyebrow">02 / MEU JEITO DE TRABALHAR</p><h2>Um bom site precisa <em>fazer sentido.</em></h2></div>
+              <div><p className="eyebrow">03 / MEU JEITO DE TRABALHAR</p><h2>Um bom site precisa <em>fazer sentido.</em></h2></div>
               <p>Mais do que uma página bonita, uma experiência que represente bem seu negócio e ajude o visitante a encontrar o que procura.</p>
             </div>
             <div className="differences-grid">
@@ -550,7 +529,7 @@ function App() {
         <section className="section services-section" id="servicos">
           <div className="container">
             <div className="section-header" data-reveal>
-              <div><p className="eyebrow">03 / COMO POSSO AJUDAR</p><h2>Uma solução para <em>cada necessidade.</em></h2></div>
+              <div><p className="eyebrow">04 / COMO POSSO AJUDAR</p><h2>Uma solução para <em>cada necessidade.</em></h2></div>
               <p>Começamos pelo problema que seu negócio precisa resolver, não por uma lista de recursos desnecessários.</p>
             </div>
             <div className="services-grid">
@@ -571,12 +550,23 @@ function App() {
           </div>
         </section>
 
+        <section className="section projects-section" id="demonstracoes">
+          <div className="container">
+            <div className="section-header" data-reveal>
+              <div><p className="eyebrow">05 / DEMONSTRAÇÕES COMERCIAIS</p><h2>Ideias para <em>o seu negócio.</em></h2></div>
+              <p>Explore três conceitos funcionais de sites comerciais, com prévias interativas em desktop e celular.</p>
+            </div>
+            <div className="projects-stack">{projects.map((project) => <ProjectCard key={project.id} project={project} onPreview={openPreview} />)}</div>
+            <p className="projects-disclaimer">FORMA., BRASA. e MIMO. são projetos conceituais de demonstração, não trabalhos contratados por estabelecimentos reais.</p>
+          </div>
+        </section>
+
         <BriefingWizard whatsappNumber={WHATSAPP_NUMBER} />
 
         <section className="section process-section" id="processo">
           <div className="container">
             <div className="section-header" data-reveal>
-              <div><p className="eyebrow">06 / DO PRIMEIRO CONTATO À ENTREGA</p><h2>Sem complicar <em>o processo.</em></h2></div>
+              <div><p className="eyebrow">07 / DO PRIMEIRO CONTATO À ENTREGA</p><h2>Sem complicar <em>o processo.</em></h2></div>
               <p>Você sabe o que está sendo desenvolvido, o que foi combinado e como vamos chegar à publicação.</p>
             </div>
             <div className="process-grid">{steps.map(([number, title, description]) => <div className="process-step" key={number} data-reveal><span>{number}</span><h3>{title}</h3><p>{description}</p></div>)}</div>
@@ -586,7 +576,7 @@ function App() {
 
         <section className="section faq-section" id="duvidas">
           <div className="container faq-grid">
-            <div className="faq-intro" data-reveal><p className="eyebrow">07 / DÚVIDAS FREQUENTES</p><h2>Antes de começar, <em>vale saber.</em></h2><p>Respostas diretas para quem está pensando em investir no próprio site.</p><a href="#orcamento" className="inline-link">Ainda tem dúvidas? Vamos conversar <span aria-hidden="true">↗</span></a></div>
+            <div className="faq-intro" data-reveal><p className="eyebrow">08 / DÚVIDAS FREQUENTES</p><h2>Antes de começar, <em>vale saber.</em></h2><p>Respostas diretas para quem está pensando em investir no próprio site.</p><a href="#orcamento" className="inline-link">Ainda tem dúvidas? Vamos conversar <span aria-hidden="true">↗</span></a></div>
             <div className="faq-items" data-reveal>
               {faq.map((item) => <details className="faq-item" key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
             </div>
@@ -596,11 +586,11 @@ function App() {
         <section className="section about-section" id="sobre">
           <div className="container about-grid">
             <AboutVisual />
-            <div className="about-copy" data-reveal><p className="eyebrow">08 / QUEM FAZ</p><h2>Prazer, <em>sou Bruno.</em></h2><p>Sou desenvolvedor web de Jundiaí, São Paulo, e estudante de Engenharia de Software na FIAP.</p><p>Gosto de unir tecnologia, estética e usabilidade para transformar ideias em experiências digitais funcionais e bem construídas.</p><p>Trabalho com atenção aos detalhes, comunicação clara e respeito à identidade de cada negócio.</p><a className="inline-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Vamos conversar <span aria-hidden="true">↗</span></a></div>
+            <div className="about-copy" data-reveal><p className="eyebrow">09 / QUEM FAZ</p><h2>Prazer, <em>sou Bruno.</em></h2><p>Sou estudante de Engenharia de Software na FIAP e desenvolvedor web independente de Jundiaí, São Paulo. Minha trajetória em tecnologia começou em 2019 na robótica competitiva.</p><p>Gosto de entender problemas, definir requisitos e testar soluções. Valorizo uma interface clara, código compreensível e a qualidade da entrega.</p><p>Hoje busco minha primeira oportunidade de estágio em tecnologia e continuo desenvolvendo projetos independentes.</p><ProfileLinks /></div>
           </div>
         </section>
 
-        <section className="contact-section" id="contato"><div className="container contact-inner" data-reveal><div className="contact-orb" aria-hidden="true" /><p className="eyebrow">09 / SEU PRÓXIMO PROJETO</p><h2>Tem uma ideia? <em>Vamos dar forma a ela.</em></h2><p>Quer criar um site ou melhorar sua presença digital? Conte um pouco sobre o seu negócio e vamos encontrar uma solução adequada.</p><div className="contact-actions"><a className="contact-whatsapp" href="#orcamento"><span>Começar meu projeto</span><span aria-hidden="true">↗</span></a><a className="contact-direct" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Prefiro falar direto no WhatsApp ↗</a></div></div></section>
+        <section className="contact-section" id="contato"><div className="container contact-inner" data-reveal><div className="contact-orb" aria-hidden="true" /><p className="eyebrow">10 / SEU PRÓXIMO PROJETO</p><h2>Tem uma ideia? <em>Vamos dar forma a ela.</em></h2><p>Quer criar um site ou melhorar sua presença digital? Conte um pouco sobre o seu negócio e vamos encontrar uma solução adequada.</p><div className="contact-actions"><a className="contact-whatsapp" href="#orcamento"><span>Começar meu projeto</span><span aria-hidden="true">↗</span></a><a className="contact-direct" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Prefiro falar direto no WhatsApp ↗</a></div></div></section>
       </main>
 
       <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Conversar com Bruno pelo WhatsApp" title="Conversar pelo WhatsApp">
@@ -617,7 +607,7 @@ function App() {
         />
       )}
 
-      <footer className="site-footer"><div className="container footer-inner"><a className="brand" href="#inicio">Bruno Minitti<span>.</span></a><span>Desenvolvimento Web · Jundiaí, SP</span><a href="#inicio" className="back-to-top">Voltar ao topo ↑</a><span>© {new Date().getFullYear()}</span></div></footer>
+      <footer className="site-footer"><div className="container footer-inner"><a className="brand" href="#inicio">Bruno Minitti<span>.</span></a><span>Engenharia de Software · Jundiaí, SP</span><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio" className="back-to-top">Voltar ao topo ↑</a><span>© {new Date().getFullYear()}</span></div></footer>
     </>
   )
 }

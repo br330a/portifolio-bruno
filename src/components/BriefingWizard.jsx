@@ -46,7 +46,7 @@ export default function BriefingWizard({ whatsappNumber }) {
     <section className="section briefing-section" id="orcamento" aria-labelledby="briefing-title">
       <div className="container briefing-layout">
         <div className="briefing-intro" data-reveal>
-          <p className="eyebrow">05 / UM BOM PROJETO COMEÇA COM UMA CONVERSA</p>
+          <p className="eyebrow">06 / UM BOM PROJETO COMEÇA COM UMA CONVERSA</p>
           <h2 id="briefing-title">Me conta sua ideia. <em>Eu ajudo a dar forma.</em></h2>
           <p>Em poucos passos, você organiza o que precisa. No final, abrimos uma conversa no WhatsApp com um resumo — sem cadastro, compromisso ou orçamento automático.</p>
           <div className="briefing-aside-note"><span className="briefing-note-mark" aria-hidden="true">✳</span><span>Você fala diretamente comigo. Escopo, valores e prazos são definidos depois de entender a necessidade.</span></div>

@@ -1,3 +1,5 @@
+export const DEFAULT_SITE_URL = 'https://portifolio-bruno.brunogoncalvesminitti.workers.dev'
+
 export function normalizeSiteUrl(value) {
   if (!value || !value.trim()) return null
   let url

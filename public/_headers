@@ -7,3 +7,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/curriculo/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
