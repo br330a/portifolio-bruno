@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 import { projectImages } from '../src/data/projectImages.js'
 import { selectedProjects } from '../src/data/portfolio.js'
 
-test('quatro imagens de projetos possuem arquivos JPEG e descrição acessível', () => {
-  assert.deepEqual(Object.keys(projectImages).sort(), ['advanced-pilates', 'amparo', 'isite', 'studylens'])
+test('cinco imagens de projetos possuem arquivos JPEG e descrição acessível', () => {
+  assert.deepEqual(Object.keys(projectImages).sort(), ['advanced-pilates', 'amparo', 'isite', 'ritmo', 'studylens'])
   for (const [id, image] of Object.entries(projectImages)) {
     assert.ok(selectedProjects.some(project => project.id === id))
     assert.ok(image.alt && image.width > 0 && image.height > 0)
