@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile, selectedProjects, skillGroups } from '../data/portfolio.js'
 import { projectPath } from '../data/routes.js'
+import { contact } from '../data/contact.js'
 import './ProfessionalPortfolio.css'
 
 function SocialIcon({ type }) {
@@ -9,9 +10,51 @@ function SocialIcon({ type }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
 }
 
+function EmailContact() {
+  const [copyStatus, setCopyStatus] = useState('')
+  const detailsRef = useRef(null)
+
+  useEffect(() => {
+    function closeOutside(event) {
+      const details = detailsRef.current
+      if (details?.open && !details.contains(event.target)) details.open = false
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    return () => document.removeEventListener('pointerdown', closeOutside)
+  }, [])
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopyStatus('E-mail copiado!')
+    } catch {
+      setCopyStatus('Selecione o endereço acima para copiar.')
+    }
+  }
+
+  return <details ref={detailsRef} className="email-contact" onToggle={(event) => { if (!event.currentTarget.open) setCopyStatus('') }} onBlur={(event) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+  }} onKeyDown={(event) => {
+    if (event.key === 'Escape') {
+      event.currentTarget.open = false
+      event.currentTarget.querySelector('summary')?.focus()
+    }
+  }}>
+    <summary aria-label="Opções de contato por e-mail" title="E-mail"><SocialIcon type="email" /></summary>
+    <div className="email-contact-panel">
+      <strong>Entre em contato por e-mail</strong>
+      <p className="email-contact-address">{contact.email}</p>
+      <a href={contact.mailto}>Abrir aplicativo de e-mail</a>
+      <a href={contact.gmail} target="_blank" rel="noopener noreferrer">Abrir no Gmail ↗</a>
+      <button type="button" onClick={copyEmail}>Copiar endereço</button>
+      <p className="email-contact-status" role="status">{copyStatus}</p>
+    </div>
+  </details>
+}
+
 export function SocialLinks() {
   return <div className="social-links" aria-label="Contatos profissionais">
-    <a href={`mailto:${profile.email}`} aria-label="Enviar e-mail" title="E-mail"><SocialIcon type="email" /></a>
+    <EmailContact />
     <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><SocialIcon type="github" /></a>
     <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><SocialIcon type="linkedin" /></a>
   </div>
@@ -52,7 +95,7 @@ export function HomePage() {
           <p className="eyebrow"><span className="status-dot"/> Engenharia de Software · FIAP</p>
           <h1>Olá, sou <em>Bruno.</em></h1>
           <p className="hero-description">Desenvolvo soluções digitais com foco em funcionalidade, qualidade e experiência do usuário.</p>
-          <p className="home-availability">Jundiaí, SP · Aberto a estágios</p>
+          <p className="home-availability">Estudante de Engenharia de Software · Aberto a estágios</p>
           <div className="hero-buttons"><a className="button button-primary" href="/projetos/">Ver projetos <span aria-hidden="true">↗</span></a><a className="button button-outline" href={profile.resume} target="_blank" rel="noopener noreferrer">Currículo (PDF) <span aria-hidden="true">↗</span></a></div>
         </div>
         <div className="home-portrait"><img src="/about/bruno-profile.jpg" alt="Retrato de Bruno Minitti" width="320" height="320" fetchPriority="high" decoding="async" /></div>
@@ -62,7 +105,7 @@ export function HomePage() {
       <div className="container"><div className="section-header"><div><p className="eyebrow">PORTFÓLIO</p><h2 id="home-projects-title">Projetos selecionados.</h2></div><a className="inline-link" href="/projetos/">Ver todos os projetos ↗</a></div>
       <div className="portfolio-card-grid">{selectedProjects.slice(0, 3).map(project => <ProjectCard key={project.id} project={project} />)}</div></div>
     </section>
-    <section className="home-contact" id="contato"><div className="container home-contact-inner"><div><h2>Vamos conversar?</h2><p>Sobre uma oportunidade, colaboração ou um novo site.</p></div><div className="home-contact-actions"><a className="button button-primary" href={`mailto:${profile.email}`}>Entrar em contato ↗</a><a className="button button-outline" href="/servicos/">Conhecer meus serviços ↗</a></div></div></section>
+    <section className="home-contact" id="contato"><div className="container home-contact-inner"><div><h2>Vamos conversar?</h2><p>Sobre uma oportunidade, colaboração ou um novo site.</p></div><div className="home-contact-actions"><a className="button button-primary" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">Entrar em contato ↗</a><a className="button button-outline" href="/servicos/">Conhecer meus serviços ↗</a></div></div></section>
   </>
 }
 

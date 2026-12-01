@@ -4,10 +4,7 @@ import BriefingWizard from './components/BriefingWizard'
 import { HomePage, ProjectsPage, ProjectPage, AboutPage, SocialLinks } from './components/ProfessionalPortfolio'
 import { resolvePage, navigation } from './data/routes.js'
 
-// Altere somente este número caso use outro WhatsApp no futuro.
-const WHATSAPP_NUMBER = '5511995038969'
-const WHATSAPP_MESSAGE = 'Olá, Bruno! Conheci seu portfólio e gostaria de conversar sobre um site para meu negócio.'
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+import { contact } from './data/contact.js'
 
 const projects = [
   {
@@ -447,7 +444,7 @@ function App() {
           </div>
         </section>
 
-        <BriefingWizard whatsappNumber={WHATSAPP_NUMBER} />
+        <BriefingWizard whatsappNumber={contact.whatsappNumber} />
 
         <section className="section process-section" id="processo">
           <div className="container">
@@ -472,7 +469,7 @@ function App() {
         </>}
       </main>
 
-      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Conversar com Bruno pelo WhatsApp" title="Conversar pelo WhatsApp">
+      <a className="whatsapp-float" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Conversar com Bruno pelo WhatsApp" title="Conversar pelo WhatsApp">
         <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true" focusable="false">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.472-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.695.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.85 9.85 0 0 1-5.031-1.378l-.361-.214-3.741.98.998-3.648-.235-.374a9.855 9.855 0 0 1-1.51-5.256c.002-5.446 4.435-9.878 9.884-9.878a9.81 9.81 0 0 1 6.985 2.9 9.825 9.825 0 0 1 2.893 6.99c-.003 5.447-4.436 9.88-9.878 9.88m8.406-18.29A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.334.157 11.893a11.86 11.86 0 0 0 1.587 5.936L.057 24l6.3-1.654a11.85 11.85 0 0 0 5.687 1.448h.005c6.557 0 11.893-5.334 11.896-11.893a11.81 11.81 0 0 0-3.49-8.406Z" />
         </svg>

@@ -3,6 +3,7 @@ export const profile = {
   github: 'https://github.com/br330a',
   linkedin: 'https://www.linkedin.com/in/bruno-goncalves-minitti/',
   email: 'brunogoncalvesminitti@gmail.com',
+  whatsappNumber: '5511995038969',
   resume: '/curriculo/bruno-minitti.pdf',
 }
 

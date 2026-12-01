@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { normalizeSiteUrl } from './site-url.mjs'
 import { navigation, publicPages } from '../src/data/routes.js'
 import { selectedProjects, profile } from '../src/data/portfolio.js'
+import { contact } from '../src/data/contact.js'
 
 const dist = resolve('dist')
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
@@ -13,7 +14,7 @@ const nav = navigation.map(page => `<a href="${page.path}">${escapeHtml(page.lab
 const projects = selectedProjects.map(project => `<li><a href="/projetos/${project.id}/">${escapeHtml(project.name)}</a></li>`).join('')
 function pageFallback(page) {
   const extra = page.project ? `<p>${escapeHtml(page.project.contribution)}</p>${page.project.evidence ? `<p>${escapeHtml(page.project.evidence)}</p>` : ''}` : page.id === 'home' || page.id === 'projects' ? `<ul>${projects}</ul>` : page.id === 'about' ? `<p>Engenharia de Software na FIAP (2026–2029), robótica competitiva desde 2019 e mentoria voluntária FTC desde 2025.</p><a href="${profile.resume}">Currículo PDF</a>` : page.id === 'services' ? '<p>Sites institucionais, landing pages e reformulação de sites. O formulário de orçamento requer JavaScript.</p>' : ''
-  return `<noscript><main style="max-width:760px;padding:32px;margin:auto;font-family:system-ui,sans-serif;color:#1a2622;background:#fff"><nav aria-label="Navegação">${nav}</nav><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p>${extra}<p><a href="mailto:${profile.email}">E-mail</a> · <a href="${profile.github}">GitHub</a> · <a href="${profile.linkedin}">LinkedIn</a></p></main></noscript>`
+  return `<noscript><main style="max-width:760px;padding:32px;margin:auto;font-family:system-ui,sans-serif;color:#1a2622;background:#fff"><nav aria-label="Navegação">${nav}</nav><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p>${extra}<p><a href="${escapeHtml(contact.whatsapp)}">WhatsApp</a> · <a href="${escapeHtml(contact.mailto)}">E-mail</a> · <a href="${escapeHtml(contact.gmail)}">Gmail</a> · <a href="${profile.github}">GitHub</a> · <a href="${profile.linkedin}">LinkedIn</a></p></main></noscript>`
 }
 function pageHtml(page) {
   const title = escapeHtml(page.title)

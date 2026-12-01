@@ -13,7 +13,7 @@
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
 .footer-top, .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .footer-top { padding-bottom: 10px; }
-.footer-bottom { border-top: 1px solid var(--border); padding-top: 14px; padding-right: 54px; color: var(--muted); font-size: 12px; }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 14px; color: var(--muted); font-size: 12px; }
 .home-hero-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: clamp(28px,6vw,92px); align-items: center; padding-block: clamp(48px,7vw,94px); }
 .home-hero .hero-content h1 { font-size: clamp(42px,6vw,76px); margin: 14px 0; letter-spacing: -.055em; }
 .home-hero .hero-description { font-size: clamp(15px,1.6vw,18px); margin-bottom: 14px; line-height: 1.7; }
@@ -103,7 +103,7 @@
   .site-header .brand { font-size: 19px; }
   .header-actions { gap: 2px; }
   .social-links { gap: 0; }
-  .site-header .social-links a, .site-header .theme-toggle, .site-header .menu-toggle { width: 40px; height: 44px; }
+  .site-header .social-links a, .site-header .theme-toggle, .site-header .menu-toggle { width: 36px; height: 42px; }
   .site-header .social-links svg { width: 18px; height: 18px; }
   .home-hero-grid { grid-template-columns: 1fr; gap: 22px; padding-block: 30px 34px; }
   .home-portrait { grid-row: 1; justify-content: start; }
@@ -119,4 +119,30 @@
   .about-intro img { width: 100px; height: 100px; }
   .compact-footer { padding-bottom: 22px; }
   .footer-bottom { padding-right: 45px; }
+}
+
+/* Contato por e-mail: alternativa ao mailto para dispositivos sem cliente configurado. */
+.email-contact { position: relative; flex: none; }
+.email-contact > summary { list-style: none; display: grid; place-items: center; cursor: pointer; color: var(--text); width: 42px; height: 42px; border-radius: 9px; }
+.email-contact > summary::-webkit-details-marker { display: none; }
+.email-contact > summary:hover, .email-contact[open] > summary { background: var(--accent-light); color: var(--accent); }
+.email-contact-panel { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); width: min(300px, calc(100vw - 24px)); padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); display: grid; gap: 6px; }
+.email-contact-panel strong { font-size: 14px; }
+.email-contact-address { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; user-select: all; margin: 0 0 5px; }
+.social-links .email-contact-panel a, .email-contact-panel button { width: 100%; min-height: 40px; height: auto; display: flex; align-items: center; justify-content: flex-start; padding: 8px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.social-links .email-contact-panel a:hover, .email-contact-panel button:hover { background: var(--accent-light); color: var(--accent); }
+.email-contact-status { font-size: 12px; color: var(--muted); margin: 0; }
+.email-contact-status:empty { display: none; }
+.site-footer .email-contact-panel { top: auto; bottom: calc(100% + 8px); }
+@media(max-width: 520px) {
+  .site-header .email-contact > summary { width: 36px; }
+  .site-header .email-contact { position: static; }
+  .site-header .email-contact-panel { right: 12px; top: calc(100% + 6px); }
+  .site-header .social-links .email-contact-panel a { width: 100%; height: auto; }
+}
+
+@media(max-width: 520px) {
+  .site-footer { position: relative; }
+  .site-footer .email-contact { position: static; }
+  .site-footer .email-contact-panel { right: 12px; bottom: calc(100% + 8px); }
 }
