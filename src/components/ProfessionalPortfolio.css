@@ -146,3 +146,15 @@
   .site-footer .email-contact { position: static; }
   .site-footer .email-contact-panel { right: 12px; bottom: calc(100% + 8px); }
 }
+
+/* Capturas dos projetos: preserve a imagem inteira, inclusive a interface vertical. */
+.cover-project-image { background: #e8ecef; }
+.cover-project-image.cover-studylens { background: #e7e3f5; }
+.cover-project-image.cover-advanced-pilates { background: #e4ebe4; }
+.cover-project-image.cover-isite { background: #e2ebe8; }
+.cover-project-image.cover-amparo { background: #dce8ef; }
+.project-image-caption { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 0 0 8px; }
+.detail-image-caption { margin: 8px 0 0; }
+.detail-cover .cover-project-image { aspect-ratio: auto; }
+.detail-cover .cover-project-image img { width: 100%; height: auto; max-height: 680px; object-fit: contain; }
+.detail-cover .cover-portrait { width: min(100%, 402px); }

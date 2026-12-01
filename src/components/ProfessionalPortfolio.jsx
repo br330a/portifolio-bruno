@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profile, selectedProjects, skillGroups } from '../data/portfolio.js'
 import { projectPath } from '../data/routes.js'
 import { contact } from '../data/contact.js'
+import { projectImages } from '../data/projectImages.js'
 import './ProfessionalPortfolio.css'
 
 function SocialIcon({ type }) {
@@ -71,6 +72,8 @@ const covers = {
 
 function ProjectCover({ project }) {
   const cover = covers[project.id]
+  const image = projectImages[project.id]
+  if (image) return <div className={`portfolio-cover cover-screenshot cover-project-image cover-${project.id}${image.portrait ? ' cover-portrait' : ''}`}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" /></div>
   if (project.id === 'minitti-crm') return <div className="portfolio-cover cover-screenshot"><img src="/projects/minitti-crm-redacted.webp" alt="Captura real da central diária do Minitti CRM com dados operacionais ocultados" loading="lazy" decoding="async" width="1320" height="486" /><span>Dados operacionais ocultados</span></div>
   return <div className={`portfolio-cover cover-${project.id}`} aria-hidden="true"><span className="cover-mark">{cover.mark}</span><div><strong>{cover.word}</strong><span>{cover.line}</span></div><i /></div>
 }
@@ -79,6 +82,7 @@ function ProjectCard({ project }) {
   return <article className="portfolio-card">
     <a className="portfolio-card-cover" href={projectPath(project.id)} aria-label={`Conhecer ${project.name}`}><ProjectCover project={project} /></a>
     <div className="portfolio-card-body">
+      {projectImages[project.id]?.caption && <p className="project-image-caption">{projectImages[project.id].caption}</p>}
       <p className="project-kind">{project.kind}</p>
       <h3><a href={projectPath(project.id)}>{project.name}</a></h3>
       <p className="project-summary">{project.description}</p>
@@ -131,6 +135,7 @@ export function ProjectPage({ project }) {
     <a className="detail-back" href="/projetos/">← Todos os projetos</a>
     <p className="eyebrow">{project.kind}</p><h1>{project.name}.</h1><p className="page-lead">{project.description}</p>
     <div className="detail-cover"><ProjectCover project={project}/></div>
+    {projectImages[project.id]?.caption && <p className="project-image-caption detail-image-caption">{projectImages[project.id].caption}</p>}
     <div className="project-detail-grid"><div><h2>Minha contribuição</h2><p>{project.contribution}</p>{project.evidence && <><h2>Resultados e contexto</h2><p>{project.evidence}</p></>}</div><aside><h2>Tecnologias do projeto</h2><ul className="professional-tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul><div className="detail-links">{project.links.map(link => <a className="button button-outline" key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}{!project.links.length && <p className="project-private">Projeto privado. Não disponibilizo dados nem acesso público à aplicação.</p>}</div></aside></div>
     <a className="inline-link" href="/projetos/">Explorar outros projetos ↗</a>
   </article>
